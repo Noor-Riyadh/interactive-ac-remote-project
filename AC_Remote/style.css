@@ -1,0 +1,34 @@
+* {
+    padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+
+}
+
+.btn:focus,
+.btn:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.remote {
+    .remote-body {
+        width: 280px;
+        background-color: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 30px;
+        padding: 20px;
+
+        .remote-screen {
+            background-color: #d1cdc0;
+            border-radius: 10px;
+            border: 5px solid #e0ddd5;
+            height: 180px;
+            font-family: sans-serif;
+            color: #333;
+        }
+
+
+    }
+
+}

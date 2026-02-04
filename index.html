@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./AC_Remote/style.css">
+    <title>AC Remote Project</title>
+</head>
+
+<body>
+    <section class="remote vh-100 d-flex justify-content-center align-items-center flex-column">
+        <div class="remote-body shadow-lg d-flex justify-content-center align-items-center flex-column">
+
+            <div id="main-screen" class="remote-screen p-2 d-flex flex-column">
+                <div class="d-flex justify-content-between">
+                    <div> <i id="mode-icon" class="bi bi-snow p-2" style="-webkit-text-stroke: 1px currentColor;"></i>
+                    </div>
+                    <!-- <div id = "fan-mode" class="text-uppercase small fw-bold p-2"> Fan &nbsp;&nbsp; Auto </div> -->
+                    <div id="fan-mode" class="text-uppercase small fw-bold p-2"> Fan </div>
+                    <div id="Auto-mode" class="text-uppercase small fw-bold p-2"> Auto </div>
+                </div>
+
+                <div class="text-center my-auto">
+                    <h1 id="temp" class="fw-normal display-3">25<small class="fs-4">°C</small></h1>
+                </div>
+
+                <div class="mt-auto border-top border-2 border-dark d-flex align-items-center">
+                    <!-- <span class="me-2">🕒</span> -->
+                    <i class="bi bi-clock fw-bold me-2" style="-webkit-text-stroke: 1px currentColor;"></i>
+                    <span class="fw-bold" id="clock-display"> 11 05 </span>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-center mt-4 px-2 gap-3">
+                <button
+                    class="btn btn-outline-dark rounded-circle d-flex justify-content-center align-items-center fw-bold"
+                    style="width: 50px; height: 50px;">
+                    Ok
+                </button>
+                <button id="power-btn" onclick="togglePower()"
+                    class="btn btn-outline-danger rounded-circle d-flex justify-content-center align-items-center"
+                    style="width: 60px; height: 60px;">
+                    <i class="bi bi-power fw-bold" style="-webkit-text-stroke: 1px currentColor;"></i>
+                </button>
+                <button class="btn btn-outline-dark rounded-circle d-flex justify-content-center align-items-center"
+                    style="width: 50px; height: 50px;">
+                    <i class="bi bi-clock fw-bold" style="-webkit-text-stroke: 1px currentColor;"></i>
+                </button>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-center mt-4 gap-4">
+                <button onclick="decreaseTemp()"
+                    class="btn btn-secondary d-flex justify-content-center align-items-center fw-bold"
+                    style="width: 50px; height: 50px; background-color: #e0e0e0; color: #333;">
+                    <i class="bi bi-dash" style="-webkit-text-stroke: 1px currentColor;"></i>
+                </button>
+                <button onclick="increaseTemp()"
+                    class="btn btn-secondary d-flex justify-content-center align-items-center fw-bold"
+                    style="width: 50px; height: 50px; background-color: #e0e0e0; color: #333;">
+                    <i class="bi bi-plus-lg" style="-webkit-text-stroke: 1px currentColor;"></i>
+                </button>
+            </div>
+
+            <!-- <div class="d-flex align-items-center justify-content-center mt-4 gap-4 ">
+                <div class="col-6 align-items-center justify-content-between m-4 gap-4">
+                    <button
+                        class="btn btn-secondary d-flex justify-content-center align-items-center fw-bold text-uppercase"
+                        style="width: 50px; height: 50px; background-color: #e0e0e0; color: #333;">
+                        Fan
+                    </button>
+
+                    <button
+                        class="btn btn-secondary d-flex justify-content-center align-items-center fw-bold text-uppercase"
+                        style="width: 50px; height: 50px; background-color: #e0e0e0; color: #333;">
+                        Mode
+                    </button>
+
+                </div>
+                <div class="col-6 align-items-center justify-content-between m-4 gap-4 ">
+                    <button
+                        class="btn btn-secondary d-flex justify-content-center align-items-center fw-bold text-uppercase"
+                        style="width: 50px; height: 50px; background-color: #e0e0e0; color: #333;">
+                        Clock
+                    </button>
+
+                    <button
+                        class="btn btn-secondary d-flex justify-content-center align-items-center fw-bold text-uppercase"
+                        style="width: 50px; height: 50px; background-color: #e0e0e0; color: #333;">
+                        Timer
+                    </button>
+                </div>
+            </div> -->
+            <div class="row row-cols-2 g-2 mt-4 px-2">
+                <div class="col">
+                    <button onclick="fanMode()" class="btn btn-secondary w-100 py-2 text-uppercase fw-bold shadow-sm"
+                        style="background-color: #e0e0e0; color: #333; border: 1px solid #ccc; font-size: 0.8rem;">
+                        Fan
+                    </button>
+                </div>
+                <div class="col">
+                    <button onclick="changeMode()" class="btn btn-secondary w-100 py-2 text-uppercase fw-bold shadow-sm"
+                        style="background-color: #e0e0e0; color: #333; border: 1px solid #ccc; font-size: 0.8rem;">
+                        Mode
+                    </button>
+                </div>
+                <div class="col">
+                    <button onclick="updateClock()"
+                        class="btn btn-secondary w-100 py-2 text-uppercase fw-bold shadow-sm"
+                        style="background-color: #e0e0e0; color: #333; border: 1px solid #ccc; font-size: 0.8rem;">
+                        Clock
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-secondary w-100 py-2 text-uppercase fw-bold shadow-sm"
+                        style="background-color: #e0e0e0; color: #333; border: 1px solid #ccc; font-size: 0.8rem;">
+                        Timer
+                    </button>
+                </div>
+            </div>
+
+            <div class="row row-cols-3 g-2 mt-4 px-2">
+                <div class="col">
+                    <button class="btn btn-secondary w-100 py-2 text-uppercase fw-bold shadow-sm"
+                        style="background-color: #e0e0e0; color: #333; border: 1px solid #ccc; font-size: 0.8rem;">
+                        Blow
+                    </button>
+                </div>
+                <div class="col">
+                    <button onclick="AutoMode()" class="btn btn-secondary w-100 py-2 text-uppercase fw-bold shadow-sm"
+                        style="background-color: #e0e0e0; color: #333; border: 1px solid #ccc; font-size: 0.8rem;">
+                        Auto
+                    </button>
+                </div>
+                <div class="col">
+                    <button onclick="toggleLight()"
+                        class="btn btn-secondary w-100 py-2 text-uppercase fw-bold shadow-sm"
+                        style="background-color: #e0e0e0; color: #333; border: 1px solid #ccc; font-size: 0.8rem;">
+                        Light
+                    </button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-secondary w-100 py-2 text-uppercase fw-bold shadow-sm"
+                        style="background-color: #e0e0e0; color: #333; border: 1px solid #ccc; font-size: 0.8rem;">
+                        Temp
+                    </button>
+                </div>
+
+                <div class="col">
+                    <button onclick="activeTurbo()"
+                        class="btn btn-secondary w-100 py-2 text-uppercase fw-bold shadow-sm"
+                        style="background-color: #e0e0e0; color: #333; border: 1px solid #ccc; font-size: 0.8rem;">
+                        Turbo
+                    </button>
+                </div>
+
+                <div class="col">
+                    <button onclick="sleepTimer()" class="btn btn-secondary w-100 py-2 text-uppercase fw-bold shadow-sm"
+                        style="background-color: #e0e0e0; color: #333; border: 1px solid #ccc; font-size: 0.8rem;">
+                        Sleep
+                    </button>
+                </div>
+
+
+
+
+
+            </div>
+        </div>
+    </section>
+    <script src="./AC_Remote/script.js"></script>
+</body>
+
+</html>
